@@ -11,7 +11,7 @@ from db import (
     reply_ticket, add_transaction, get_agents
 )
 
-BOT_TOKEN = "9115681739:AAGWpFIXrQI4QwLouiTAaPBP0h2jaxmfsVg"
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 ADMIN_ID = 8697347468
 WEBAPP_URL = "https://awetfsehaye21-gif.github.io/clam-bot/"
 
@@ -379,6 +379,8 @@ async def handle_message(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
 # ============= MAIN =============
 def main():
+    if not BOT_TOKEN:
+        raise SystemExit("BOT_TOKEN is not set. Add it to this service's variables.")
     init_db()
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
